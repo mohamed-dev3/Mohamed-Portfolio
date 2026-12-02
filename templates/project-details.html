@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ project.title }} | Mohamed Sayed{% endblock %}
+
+{% block content %}
+<main class="project-detail-page">
+  <div class="project-detail-shell">
+    <a class="project-back-link" href="/#projects">&larr; Back to Projects</a>
+
+    <article class="project-detail-card">
+      <div class="project-detail-image-wrap">
+        <img class="project-detail-image" src="{{ url_for('static', filename=project.image) }}" alt="{{ project.title }} preview">
+      </div>
+
+      <div class="project-detail-content">
+        <p class="project-detail-category">{{ project.category|default(project.catagory|default('Web Development', true), true) }}</p>
+        <h1 class="project-detail-title">{{ project.title }}</h1>
+        <p class="project-detail-description">{{ project.description }}</p>
+
+        {% if project.tech %}
+        <div class="project-detail-tech">
+          <h2>Built with</h2>
+          <ul>
+            {% for technology in project.tech %}
+            <li>{{ technology }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <div class="project-detail-actions">
+          {% set github_url = project.github_url|default(project['github url']|default('', true), true) %}
+          {% if github_url %}
+          <a class="project-action project-action-primary" href="{{ github_url }}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          {% endif %}
+          {% if project.demo_url %}
+          <a class="project-action project-action-secondary" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+{% endblock %}

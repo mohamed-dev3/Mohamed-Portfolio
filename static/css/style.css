@@ -9,7 +9,10 @@
     }
 
     header {
-        background-color: #d7d5d5f0;
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         width: 100%;
         position: fixed;
         z-index: 999;
@@ -17,6 +20,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 15px 100px;
+        transition: all 0.3s ease;
     }
 
     .logo {
@@ -47,11 +51,67 @@
         width: 100%;
         min-height: 100vh;
         display: flex;
+        justify-content: space-between;
         align-items: center;
-        background: url(/images/background.png) no-repeat;
+        gap: 60px;
+        padding: 100px 200px;
+        background: url(/static/images/background.png) no-repeat;
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
+    }
+
+    .info-me {
+        flex: 1 1 55%;
+        min-width: 0;
+    }
+
+    .robot-box {
+        flex: 0 1 40%;
+        min-width: 260px;
+        display: grid;
+        place-items: center;
+        perspective: 900px;
+    }
+
+    .robot-svg {
+        display: block;
+        width: min(100%, 390px);
+        height: auto;
+        overflow: visible;
+        filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.32)) drop-shadow(0 0 18px rgba(39, 132, 255, 0.2));
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    #robot-head,
+    #robot-left-arm,
+    #robot-right-arm {
+        transform-box: fill-box;
+        transform-style: preserve-3d;
+        transition: transform 0.35s ease;
+    }
+
+    #robot-head {
+        transform-origin: 50% 92%;
+    }
+
+    #robot-left-arm,
+    #robot-right-arm {
+        transform-origin: 50% 14%;
+    }
+
+    .robot-box:hover .robot-svg {
+        transform: translateY(-6px) rotateY(-5deg);
+    }
+
+    .robot-pulse {
+        animation: robot-pulse 0.65s ease;
+        transform-origin: center;
+    }
+
+    @keyframes robot-pulse {
+        0%, 100% { transform: scale(1); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.32)) drop-shadow(0 0 18px rgba(39, 132, 255, 0.2)); }
+        45% { transform: scale(1.045); filter: drop-shadow(0 0 28px rgba(114, 190, 255, 0.7)); }
     }
 
     .main h2 {
@@ -88,7 +148,7 @@
         letter-spacing: 1px;
         border-radius: 16px;
         margin-bottom: 38px;
-        transition: 1s ease;
+        transition: 0.3s ease;
     }
 
     .main-btn:hover {
@@ -100,7 +160,7 @@
         color: #fff;
         font-size: 1.7em;
         padding-right: 15px;
-        transition: 1s ease;
+        transition: 0.3s ease;
         border-radius: 15px;
     }
 
@@ -132,7 +192,37 @@
         border-radius: 10px;
         padding: 25px;
         margin: 15px;
-        transition: 1s ease;
+        transition: 0.3s ease;
+    }
+
+    .cards .content {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .cards .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        width: auto;
+        min-width: 0;
+        min-height: 100%;
+        margin: 0;
+        padding: 24px 20px;
+        border-top: 4px solid transparent;
+        box-shadow: 0 8px 24px rgba(1, 1, 20, 0.1), 0 2px 6px rgba(1, 1, 20, 0.06);
+    }
+
+    .cards .card:hover {
+        transform: translateY(-5px);
+        border-top-color: #3a6cf4;
+        box-shadow: 0 16px 32px rgba(1, 1, 20, 0.16), 0 4px 10px rgba(58, 108, 244, 0.12);
+    }
+
+    .cards .icon {
+        font-size: 4.5em;
     }
 
     .card:hover {
@@ -173,7 +263,7 @@
         overflow: hidden;
         border-radius: 10px;
         margin: 20px;
-        transition: 1.2s ease;
+        transition: 0.3s ease;
     }
 
     .project-card:hover {
@@ -214,25 +304,276 @@
         color: #2054e2;
     }
 
-    .contact .icon {
+    .certificates {
+        background: #08081d;
+    }
+
+    .certificates .content {
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .certificate-card {
+        display: flex;
+        flex: 1 1 360px;
+        align-items: flex-start;
+        gap: 22px;
+        width: min(100%, 520px);
+        margin: 12px;
+        padding: 28px;
+        border: 1px solid rgba(133, 157, 255, 0.2);
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(20, 30, 62, 0.96), rgba(11, 17, 39, 0.96));
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.24);
+        transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .certificate-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(91, 137, 255, 0.6);
+        box-shadow: 0 18px 42px rgba(26, 71, 190, 0.2);
+    }
+
+    .certificate-icon {
+        display: grid;
+        flex: 0 0 62px;
+        width: 62px;
+        height: 62px;
+        place-items: center;
+        border: 1px solid rgba(85, 139, 255, 0.35);
+        border-radius: 15px;
+        background: rgba(58, 108, 244, 0.15);
+        color: #79a2ff;
+        font-size: 1.8em;
+    }
+
+    .certificate-info {
+        min-width: 0;
+    }
+
+    .certificate-info h3 {
+        margin: 2px 0 8px;
+        color: #fff;
+        font-size: 1.15em;
+        line-height: 1.5;
+    }
+
+    .certificate-issuer {
+        margin-bottom: 18px;
+        color: #b7c2d8;
+        font-size: 0.95em;
+    }
+
+    .certificate-verify {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        padding: 9px 16px;
+        border: 1px solid rgba(91, 137, 255, 0.55);
+        border-radius: 9px;
+        background: #263f86;
+        color: #fff;
+        font-size: 0.9em;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .certificate-verify:hover {
+        transform: translateY(-2px);
+        background: #3a6cf4;
+    }
+
+    .certificate-verify:focus-visible {
+        outline: 3px solid #72beff;
+        outline-offset: 3px;
+    }
+
+    .cards-contact .content {
+        flex-direction: row;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .cards-contact .card {
+        width: calc(33.333% - 30px);
+        min-width: 0;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .cards-contact .icon {
         font-size: 4.5em;
     }
 
-    .contact .icon .h3 {
-        color: #000;
+    .cards-contact .info h3 {
+        color: #2727ff;
     }
 
-    .contact .info p {
-        font-size: 1.5em;
+    .cards-contact .info p {
+        color: #252535;
+        font-size: 1em;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-card {
+        display: block;
+        text-align: center;
+    }
+
+    .contact-card:focus-visible,
+    .project-action:focus-visible,
+    .project-back-link:focus-visible {
+        outline: 3px solid #72beff;
+        outline-offset: 4px;
+    }
+
+    .project-detail-page {
+        min-height: 100vh;
+        padding: 140px 200px 100px;
+        background: #000016;
+        color: #fff;
+    }
+
+    .project-detail-shell {
+        width: min(100%, 1100px);
+        margin: 0 auto;
+    }
+
+    .project-back-link {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: #a9bfff;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .project-back-link:hover {
+        color: #fff;
+    }
+
+    .project-detail-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        background: rgba(15, 23, 42, 0.72);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .project-detail-image-wrap {
+        min-height: 360px;
+        background: rgba(255, 255, 255, 0.04);
+    }
+
+    .project-detail-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 360px;
+        object-fit: cover;
+    }
+
+    .project-detail-content {
+        align-self: center;
+        padding: clamp(28px, 4vw, 56px);
+    }
+
+    .project-detail-category {
+        margin-bottom: 10px;
+        color: #9b8aff;
+        font-size: 0.9em;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .project-detail-title {
+        margin-bottom: 16px;
+        color: #fff;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+    }
+
+    .project-detail-description {
+        color: #d1d8e5;
+        line-height: 1.8;
+    }
+
+    .project-detail-tech {
+        margin-top: 26px;
+    }
+
+    .project-detail-tech h2 {
+        margin-bottom: 12px;
+        font-size: 1em;
+        color: #fff;
+    }
+
+    .project-detail-tech ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .project-detail-tech li {
+        padding: 6px 12px;
+        border: 1px solid rgba(155, 138, 255, 0.35);
+        border-radius: 999px;
+        background: rgba(114, 92, 220, 0.14);
+        color: #e2dcff;
+        font-size: 0.85em;
+    }
+
+    .project-detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .project-action {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border: 1px solid #3a6cf4;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-action-primary {
+        background: #3a6cf4;
+    }
+
+    .project-action-secondary {
+        background: transparent;
+    }
+
+    .project-action:hover {
+        transform: translateY(-2px);
+        background: #2054e2;
     } 
 
     .footer {
         background-color: #000016;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
         color: #fff;
-        padding: 2em;
+        padding: 25px 100px;
         display: flex;
         justify-content: space-between;
-
+        align-items: center;
     }
 
     .footer-title span {
@@ -252,6 +593,14 @@
         padding: 12px 20px;
     }
 
+    .footer {
+        padding: 20px;
+    }
+
+    .project-detail-page {
+        padding: 120px 20px 72px;
+    }
+
     .navigation {
         padding-left: 10px;
     }
@@ -262,6 +611,15 @@
 
     section {
         padding: 80px 20px;
+    }
+
+    .main {
+        padding: 100px 8vw;
+        gap: 36px;
+    }
+
+    .robot-box {
+        min-width: 220px;
     }
 
     .main h2 {
@@ -275,6 +633,10 @@
     .content {
         flex-direction: column;
         align-items: center;
+    }
+
+    .cards .content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -291,10 +653,69 @@
         font-size: 1.4em;
     }
 
+    .cards .content {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        min-height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 24px;
+        padding: 120px 24px 64px;
+        background-attachment: scroll;
+    }
+
+    .info-me {
+        flex: 0 1 auto;
+        width: 100%;
+    }
+
+    .robot-box {
+        align-self: center;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .robot-svg {
+        width: min(76vw, 310px);
+        max-height: 55vh;
+    }
+
+    .cards-contact .content {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .cards-contact .card {
+        width: min(100% - 30px, 420px);
+    }
+
+    .project-detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .project-detail-image-wrap,
+    .project-detail-image {
+        min-height: 0;
+        max-height: 300px;
+    }
+
+    .project-detail-content {
+        padding: 28px 22px;
+    }
+
 }
 
 @media (max-width:400px) {
     body {
         font-size: 10px;
+    }
+
+    .main {
+        padding-right: 18px;
+        padding-left: 18px;
     }
 }

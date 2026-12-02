@@ -1,42 +1,43 @@
-<!doctype html>
-<html lang="en">
+{% extends "layout.html" %}
 
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="/static/css/style.css" />
-
-    <title>Mohamed Sayed</title>
-  </head>
-
-  <body>
-    
-    <!-- header -->
-    <header>
-      <a href="#" class="logo">Mohamed</a>
-      <nav class="navigation">
-        <a href="#services">Service</a>
-        <a href="#projects">Project</a>
-        <a href="#content">Contant</a>
-      </nav>
-    </header>
-
+{% block content %}
     <!-- Main -->
     <section class="main">
-      <div>
+      <div class="info-me">
         <h2>Hello, I'm Mohamed<br /><span>Web Developer</span></h2>
         <h3>I Build Full Web Application</h3>
-        <a href="#projects" class="main-btn">View My Work</a>
+        <a href="/#projects" class="main-btn">View My Work</a>
         <div class="social-icons">
           <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
-          <a href="#"><i class="fa-brands fa-github"></i></a>
+          <a href="https://github.com/mohamed-dev3"><i class="fa-brands fa-github"></i></a>
           <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="#"><i class="fa-brands fa-tiktok"></i></a>
         </div>
+      </div>
+
+      <div class="robot-box" id="robot-box">
+        <svg class="robot-svg" viewBox="0 0 420 520" role="img" aria-label="Silver humanoid robot" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".08" stop-color="#f8fbff"/><stop offset=".16" stop-color="#65758a"/><stop offset=".25" stop-color="#eaf4ff"/><stop offset=".38" stop-color="#8292a7"/><stop offset=".48" stop-color="#fff"/><stop offset=".56" stop-color="#a8bad0"/><stop offset=".7" stop-color="#43536a"/><stop offset=".82" stop-color="#e6f1ff"/><stop offset=".91" stop-color="#76869a"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
+            <linearGradient id="darkChrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".12" stop-color="#9cadc1"/><stop offset=".27" stop-color="#34445a"/><stop offset=".43" stop-color="#e4edf8"/><stop offset=".57" stop-color="#65768b"/><stop offset=".74" stop-color="#26364b"/><stop offset=".9" stop-color="#dce8f6"/><stop offset="1" stop-color="#8293a8"/></linearGradient>
+            <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#02050b"/><stop offset=".35" stop-color="#111c2e"/><stop offset=".62" stop-color="#263c55"/><stop offset=".78" stop-color="#08111e"/><stop offset="1" stop-color="#010308"/></linearGradient>
+            <linearGradient id="visorGlint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7f6ff" stop-opacity=".8"/><stop offset=".35" stop-color="#66d9ff" stop-opacity=".15"/><stop offset="1" stop-color="#66d9ff" stop-opacity="0"/></linearGradient>
+            <filter id="eyeGlow" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#020617" flood-opacity=".48"/><feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#278cff" flood-opacity=".22"/></filter>
+          </defs>
+          <g filter="url(#shadow)" stroke="#465366" stroke-width="3" stroke-linejoin="round">
+            <!-- shoulder and arm assemblies -->
+            <g id="robot-right-arm"><path fill="url(#chrome)" d="M133 189 99 185 76 207 68 263 78 282 98 275 109 230 137 222Z"/><circle cx="87" cy="215" r="18" fill="url(#darkChrome)"/><path fill="url(#chrome)" d="m74 272-12 52 13 40 20 5 9-12-8-36 14-39Z"/><circle cx="85" cy="326" r="13" fill="#788697"/><path fill="url(#chrome)" d="m72 359-9 23 10 17 24-3 9-17-11-14Z"/></g>
+            <g id="robot-left-arm"><path fill="url(#chrome)" d="m287 189 34-4 23 22 8 56-10 19-20-7-11-45-28-8Z"/><circle cx="333" cy="215" r="18" fill="url(#darkChrome)"/><path fill="url(#chrome)" d="m346 272 12 52-13 40-20 5-9-12 8-36-14-39Z"/><circle cx="335" cy="326" r="13" fill="#788697"/><path fill="url(#chrome)" d="m348 359 9 23-10 17-24-3-9-17 11-14Z"/></g>
+            <!-- neck and torso -->
+            <path fill="url(#darkChrome)" d="M190 149h40v43h-40z"/><path fill="url(#chrome)" d="m157 185 33-16h40l33 16 24 31-14 91-30 26h-66l-30-26-14-91Z"/>
+            <path fill="#657386" d="m210 187 23 20-8 49 18 21-33 32-33-32 18-21-8-49Z"/><path fill="url(#chrome)" d="m167 205 32 12-10 51-25-20Zm86 0-32 12 10 51 25-20Z"/>
+            <path fill="#26364a" stroke="#d5dde6" d="M194 268h32l11 23-27 18-27-18Z"/><path fill="none" stroke="#f2f6fb" stroke-width="4" d="M190 315h40m-47 12h54"/>
+            <!-- head with dark glass visor -->
+            <g id="robot-head"><path fill="url(#chrome)" d="m172 71 20-20h36l20 20 8 53-18 29-28 13-28-13-18-29Z"/><path fill="url(#visor)" stroke="#d8f1ff" stroke-opacity=".85" d="m172 91 10-10h56l10 10-4 33-18 15h-32l-18-15Z"/><path fill="url(#visorGlint)" stroke="none" d="m178 92 8-7h37l-29 12-14 24Z"/><g filter="url(#eyeGlow)" fill="#8beaff"><path d="M187 103h15v4h-15z"/><path d="M218 103h15v4h-15z"/></g><path fill="url(#darkChrome)" d="m187 144 23 8 23-8-7 18h-32Z"/><path fill="#edf2f7" d="m163 95 11-8v30l-11-6Zm94 0-11-8v30l11-6Z"/></g>
+            <path fill="url(#chrome)" d="m178 333 32 13 32-13 20 78-20 45h-64l-20-45Z"/><path fill="#738196" d="m190 351 20 9 20-9 10 53-30 23-30-23Z"/><path fill="none" stroke="#f6f8fb" stroke-width="5" d="M184 421h52"/>
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -53,10 +54,10 @@
           </div>
           <!-- INFO -->
           <div class="info">
-            <h3>Responsive Web Development</h3>
+            <h3>Front-End Web Development</h3>
             <p>
-              Transforming UI/UX designs into clean, semantic, and pixel-perfect
-              HTML/CSS and JavaScript code.
+              Crafting clean, semantic, and modern user interfaces using HTML5,
+              CSS3, and interactive JavaScript.
             </p>
           </div>
         </div>
@@ -64,14 +65,14 @@
         <!-- Card Two -->
         <div class="card">
           <div class="icon">
-            <i class="fa-solid fa-display"></i>
+            <i class="fa-solid fa-server"></i>
           </div>
           <!-- INFO -->
           <div class="info">
-            <h3>Performance & Responsiveness</h3>
+            <h3>Full-Stack Back-End &amp; APIs</h3>
             <p>
-              Ensuring websites are fully responsive across all devices while
-              optimizing loading speed and SEO performance.
+              Building secure, scalable web applications and RESTful APIs
+              powered by Python and Flask.
             </p>
           </div>
         </div>
@@ -79,14 +80,14 @@
         <!-- Card Three -->
         <div class="card">
           <div class="icon">
-            <i class="fa-brands fa-react"></i>
+            <i class="fa-solid fa-database"></i>
           </div>
           <!-- INFO -->
           <div class="info">
-            <h3>Interactive Web Apps</h3>
+            <h3>Database Design &amp; Integration</h3>
             <p>
-              Building fast, dynamic, and state-driven web applications using
-              modern JavaScript frameworks and tools.
+              Structuring and managing relational (SQLite/SQL) and NoSQL
+              (MongoDB) databases for reliable data storage.
             </p>
           </div>
         </div>
@@ -94,14 +95,14 @@
         <!-- Card Four -->
         <div class="card">
           <div class="icon">
-            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <i class="fa-solid fa-display"></i>
           </div>
           <!-- INFO -->
           <div class="info">
-            <h3>Website Maintenance & Upgrades</h3>
+            <h3>Responsive Design &amp; Deployment</h3>
             <p>
-              Fixing bugs, refactoring legacy code, and adding new features to
-              improve existing web interfaces.
+              Ensuring pixel-perfect responsiveness across all screen sizes and
+              deploying containerized apps with Docker.
             </p>
           </div>
         </div>
@@ -111,98 +112,52 @@
     </section>
 
     <!-- Projects Card -->
-    <section class="projects" id="projects">
-      <h2 class="title">Projects</h2>
-      <!-- div contaniar -->
+      <section class="projects" id="projects">
+        <h2 class="title">Projects</h2>
+        <!-- div contaniar -->
+        <div class="content">
+          {% for project in projects %}
+          <div class="project-card">
+            <div class="project-img">
+              <img src="{{ url_for('static', filename='images/' ~ project.image) }}" alt="{{ project.title }} preview" />
+            </div>
+            <div class="project-info">
+              <p class="project-category">{{ project.catagory }}</p>
+              <strong class="project-title">
+                <span>{{ project.title }}</span>
+                <a href="/projects/{{ project.id }}" class="more-dateils">More Details</a>
+              </strong>
+            </div>
+          </div>
+          {% endfor %}
+
+          <!-- End Card Projects -->
+        </div>
+      </section>
+      <!-- finish section of project -->
+
+    <section class="certificates" id="certificates">
+      <h2 class="title">Certificates</h2>
       <div class="content">
-        <!-- card one -->
-        <div class="project-card">
-          <div class="project-img">
-            <img src="/static/images/Screenshot 2026-07-21 225414.png" alt="" />
+        {% for cert in certificates %}
+        <article class="certificate-card">
+          <div class="certificate-icon" aria-hidden="true">
+            <i class="fa-solid fa-award"></i>
           </div>
-          <div class="project-info">
-            <p class="project-category">Web LUGX Game Store</p>
-            <strong class="project-title">
-              <span>HTML & CSS</span>
-              <a href="#" class="more-dateils">More Dateils</a>
-            </strong>
+          <div class="certificate-info">
+            <h3>{{ cert.title }}</h3>
+            <p class="certificate-issuer">{{ cert.issuer }}{% if cert.year %}<span aria-hidden="true"> &middot; </span>{{ cert.year }}{% endif %}</p>
+            {% set credential_url = cert.credential_url|default(cert.url|default('', true), true) %}
+            {% if credential_url %}
+            <a class="certificate-verify" href="{{ credential_url }}" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+            {% endif %}
           </div>
-        </div>
-
-        <!-- card Two -->
-        <div class="project-card">
-          <div class="project-img">
-            <img src="/static/images/Screenshot 2026-07-21 225414.png" alt="" />
-          </div>
-          <div class="project-info">
-            <p class="project-category">Web LUGX Game Store</p>
-            <strong class="project-title">
-              <span>HTML & CSS</span>
-              <a href="#" class="more-dateils">More Dateils</a>
-            </strong>
-          </div>
-        </div>
-
-        <!-- Card Three -->
-        <div class="project-card">
-          <div class="project-img">
-            <img src="/static/images/Screenshot 2026-07-21 225414.png" alt="" />
-          </div>
-          <div class="project-info">
-            <p class="project-category">Web LUGX Game Store</p>
-            <strong class="project-title">
-              <span>HTML & CSS</span>
-              <a href="#" class="more-dateils">More Dateils</a>
-            </strong>
-          </div>
-        </div>
-
-        <!-- Card Four -->
-        <div class="project-card">
-          <div class="project-img">
-            <img src="/static/images/Screenshot 2026-07-21 225414.png" alt="" />
-          </div>
-          <div class="project-info">
-            <p class="project-category">Web LUGX Game Store</p>
-            <strong class="project-title">
-              <span>HTML & CSS</span>
-              <a href="#" class="more-dateils">More Dateils</a>
-            </strong>
-          </div>
-        </div>
-
-        <!-- Card Five -->
-        <div class="project-card">
-          <div class="project-img">
-            <img src="/static/images/Screenshot 2026-07-21 225414.png" alt="" />
-          </div>
-          <div class="project-info">
-            <p class="project-category">Web LUGX Game Store</p>
-            <strong class="project-title">
-              <span>HTML & CSS</span>
-              <a href="#" class="more-dateils">More Dateils</a>
-            </strong>
-          </div>
-        </div>
-
-        <!-- Card six -->
-        <div class="project-card">
-          <div class="project-img">
-            <img src="/static/images/Screenshot 2026-07-21 225414.png" alt="" />
-          </div>
-          <div class="project-info">
-            <p class="project-category">Web LUGX Game Store</p>
-            <strong class="project-title">
-              <span>HTML & CSS</span>
-              <a href="#" class="more-dateils">More Dateils</a>
-            </strong>
-          </div>
-        </div>
-
-        <!-- End Card Projects -->
+        </article>
+        {% endfor %}
       </div>
     </section>
 
+    
     <!-- Contant -->
     <section class="cards-contact" id="content">
       <h2 class="title">Let's Work Together</h2>
@@ -210,51 +165,45 @@
       <!-- div contaniar -->
       <div class="content">
 
-        <!-- Card One -->
-        <div class="card">
+        <!-- WhatsApp contact -->
+        <a class="card contact-card" href="https://wa.me" target="_blank" rel="noopener noreferrer">
           <div class="icon">
-            <i class="fa-solid fa-phone"></i>
+            <i class="fa-brands fa-whatsapp"></i>
           </div>
-          <!-- INFO -->
           <div class="info">
-            <h3>Phone</h3>
-            <p>
-              +2001198037564
-            </p>
+            <h3>WhatsApp</h3>
+            <p>+20 119 803 7564</p>
           </div>
-        </div>
+        </a>
 
-        <!-- Card Two -->
-        <div class="card">
+        <!-- Email contact -->
+        <a class="card contact-card" href="mailto:mohamedsayed7.dev@gmail.com">
           <div class="icon">
             <i class="fa-solid fa-envelope"></i>
           </div>
-          <!-- INFO -->
           <div class="info">
             <h3>Email</h3>
-            <p>
-              business@mohamed.com
-            </p>
+            <p>mohamedsayed7.dev@gmail.com</p>
           </div>
-        </div>
+        </a>
+
+        <!-- LinkedIn contact -->
+        <a class="card contact-card" href="#">
+          <div class="icon">
+            <i class="fa-brands fa-linkedin"></i>
+          </div>
+          <div class="info">
+            <h3>LinkedIn</h3>
+            <p>Connect on LinkedIn</p>
+          </div>
+        </a>
+        <!-- TODO: Add LinkedIn URL here -->
 
         <!-- end Card Contact -->
       </div>
 
     </section>
 
-    <!-- footer -->
-     <footer class="footer">
-      <p class="footer-title">Copyrights @ <span>Mohamed Sayed</span></p>
-
-      <div class="social-icons">
-          <a href="#"><i class="fa-brands fa-square-linkedin"></i></a>
-          <a href="#"><i class="fa-brands fa-github"></i></a>
-          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
-        </div>
-
-     </footer>
-
-  </body>
-</html>
+{% endblock %}
+  
+     

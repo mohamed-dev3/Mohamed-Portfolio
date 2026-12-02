@@ -1,4 +1,4 @@
-from flask import Flask, abort, rendar_template
+from flask import Flask, abort, render_template
 from data import PROJECTS, CERTIFICATES
 
 app = Flask(__name__)
@@ -14,7 +14,7 @@ def project_detail(project_id):
     project = next((p for p in PROJECTS if p["id"] == project_id), None)
     if not project:
         abort(404)
-    return rendar_template("project_detail.html", project=project)
+    return render_template("project_detail.html", project=project)
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -35,7 +35,7 @@ CERTIFICATES  = [
         "issuer": "Harvard University",
         "description": "An introduction to the intellectual enterprises of computer science and the art of programming.",
         "image": "cs50_certificate.png",
-        "url": "https://certificates.cs50.io/1234567890",
+        "credential_url": "https://cs50.harvard.edu/certificates/5eb862f2-c4c4-4b8f-ae4b-79f4f2dbb179",
         "year": "2026",
     }
 
