@@ -53,3 +53,24 @@ if (robotBox) {
         }
     });
 }
+
+
+// 4. Expandable Project Cards when clicking "More Details"
+let detailButtons = document.querySelectorAll(".toggle-details-btn");
+
+detailButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        // Find the parent project card of the clicked button
+        let card = btn.closest(".project-card");
+
+        // Toggle the "expanded" class to smoothly open or close the card
+        card.classList.toggle("expanded");
+
+        // Change the button text based on whether the card is open or closed
+        if (card.classList.contains("expanded")) {
+            btn.textContent = "Show Less";
+        } else {
+            btn.textContent = "More Details";
+        }
+    });
+});

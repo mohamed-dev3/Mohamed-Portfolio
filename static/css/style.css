@@ -8,6 +8,12 @@
         scroll-behavior: smooth;
     }
 
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
     header {
         background: rgba(15, 23, 42, 0.88);
         backdrop-filter: blur(12px);
@@ -252,22 +258,33 @@
     }
 
     .projects .content {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 30px;
         margin-top: 30px;
     }
 
     .project-card {
         background-color: #fff;
-        border: 1px solid;
+        border: 1px solid rgba(148, 163, 184, 0.45);
         min-height: 14em;
-        width: 28em;
+        width: 100%;
+        max-width: 420px;
         overflow: hidden;
         border-radius: 10px;
-        margin: 20px;
-        transition: 0.3s ease;
+        margin: 0;
+        transition: max-width 0.35s ease, transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .project-card:hover {
-        transform: scale(1.1);
+        transform: translateY(-4px);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .project-card.expanded {
+        max-width: 650px;
     }
 
     .project-card:hover .project-img {
@@ -289,19 +306,86 @@
 
     .project-title {
         display: flex;
+        align-items: center;
         justify-content: space-between;
+        gap: 12px;
         text-transform: uppercase;
         font-weight: 800;
         margin-top: 10px;
     }
 
     .more-dateils {
-        text-decoration: none;
+        flex: 0 0 auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
         color: #3a6cf4;
+        font: inherit;
+        font-size: 0.9em;
+        cursor: pointer;
+        transition: color 0.3s ease;
     }
 
     .more-dateils:hover {
         color: #2054e2;
+    }
+
+    .toggle-details-btn:focus-visible {
+        outline: 3px solid #3a6cf4;
+        outline-offset: 4px;
+        border-radius: 3px;
+    }
+
+    .project-extra-details {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: all 0.35s ease;
+    }
+
+    .project-card.expanded .project-extra-details {
+        max-height: 400px;
+        opacity: 1;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .project-tech,
+    .project-description {
+        color: #334155;
+        line-height: 1.65;
+    }
+
+    .project-description {
+        margin-top: 8px;
+    }
+
+    .project-card .project-detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .project-detail-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 13px;
+        border: 1px solid #3a6cf4;
+        border-radius: 8px;
+        background: #3a6cf4;
+        color: #fff;
+        font-size: 0.9em;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-detail-button:hover {
+        transform: translateY(-2px);
+        background: #2054e2;
     }
 
     .certificates {
@@ -587,83 +671,34 @@
     }
 
 
-/* responsive */
-@media (max-width:1023px) {
-    header{
-        padding: 12px 20px;
-    }
-
-    .footer {
-        padding: 20px;
-    }
-
-    .project-detail-page {
-        padding: 120px 20px 72px;
+/* Responsive layouts */
+@media (max-width: 992px) {
+    header {
+        padding: 14px 32px;
     }
 
     .navigation {
-        padding-left: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: clamp(10px, 2vw, 20px);
     }
 
-    .title {
-        font-size: 1.8em;
+    .navigation a {
+        padding-left: 0;
     }
 
     section {
-        padding: 80px 20px;
-    }
-
-    .main {
-        padding: 100px 8vw;
-        gap: 36px;
-    }
-
-    .robot-box {
-        min-width: 220px;
-    }
-
-    .main h2 {
-        font-size: 1em;
-    }
-
-    .main h3 {
-        font-size: 1.6em;
-    }
-
-    .content {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .cards .content {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width:641px) {
-    body {
-        font-size: 12px;
-    }
-
-    .main h2 {
-        font-size: 0.8em;
-    }
-
-    .main h3 {
-        font-size: 1.4em;
-    }
-
-    .cards .content {
-        grid-template-columns: 1fr;
+        padding: 80px 32px;
     }
 
     .main {
         min-height: auto;
         flex-direction: column;
-        align-items: flex-start;
         justify-content: center;
-        gap: 24px;
-        padding: 120px 24px 64px;
+        gap: 28px;
+        padding: 110px 40px 60px;
+        text-align: center;
         background-attachment: scroll;
     }
 
@@ -672,50 +707,262 @@
         width: 100%;
     }
 
-    .robot-box {
-        align-self: center;
-        width: 100%;
-        min-width: 0;
+    .main h2 {
+        font-size: 1.15em;
     }
 
-    .robot-svg {
-        width: min(76vw, 310px);
-        max-height: 55vh;
+    .main h3 {
+        font-size: 1.6em;
+    }
+
+    .main .social-icons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    #robot-box {
+        flex: 0 1 auto;
+        width: 100%;
+        max-width: 260px;
+        min-width: 0;
+        margin-inline: auto;
+    }
+
+    #robot-box .robot-svg {
+        width: 100%;
+        max-height: 360px;
+    }
+
+    .cards .content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects .content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 420px));
+        justify-content: center;
+    }
+
+    .project-card.expanded {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 650px);
+    }
+
+    .certificates .content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+
+    .certificates .certificate-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        max-width: 520px;
+    }
+
+    .certificate-card {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 24px;
     }
 
     .cards-contact .content {
-        flex-direction: column;
-        align-items: center;
-        gap: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 16px;
     }
 
     .cards-contact .card {
-        width: min(100% - 30px, 420px);
+        width: 100%;
+        margin: 0;
+    }
+
+    .cards-contact .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        max-width: 420px;
+    }
+
+    .project-detail-page {
+        padding: 120px 32px 72px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        gap: 12px;
+        padding: 14px 20px;
+    }
+
+    .logo {
+        flex: 0 0 auto;
+        font-size: clamp(1.05rem, 3vw, 1.4rem);
+    }
+
+    .navigation {
+        flex: 1 1 auto;
+        gap: clamp(5px, 1.6vw, 12px);
+        min-width: 0;
+    }
+
+    .navigation a {
+        font-size: clamp(0.68rem, 1.8vw, 0.9rem);
+        white-space: nowrap;
+    }
+
+    section {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .title {
+        font-size: 1.8em;
+    }
+
+    .footer {
+        padding: 22px 24px;
+    }
+
+    .project-detail-page {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    header {
+        gap: 8px;
+        padding: 14px 20px;
+    }
+
+    .logo {
+        font-size: clamp(0.95rem, 4vw, 1.15rem);
+    }
+
+    .navigation {
+        gap: clamp(4px, 1.5vw, 8px);
+    }
+
+    .navigation a {
+        font-size: clamp(0.62rem, 2.3vw, 0.78rem);
+    }
+
+    section {
+        padding: 64px 20px;
+    }
+
+    .main {
+        min-height: auto;
+        padding: 100px 20px 50px;
+        gap: 22px;
+    }
+
+    .main h2 {
+        font-size: 1em;
+    }
+
+    .main h2 span {
+        font-size: clamp(2.25rem, 12vw, 3rem);
+    }
+
+    .main h3 {
+        font-size: 1.35em;
+        line-height: 1.45;
+    }
+
+    #robot-box {
+        width: min(100%, 260px);
+        max-width: 260px;
+    }
+
+    #robot-box .robot-svg {
+        max-height: 320px;
+    }
+
+    .cards .content,
+    .projects .content,
+    .certificates .content,
+    .cards-contact .content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 18px;
+    }
+
+    .cards .card,
+    .project-card,
+    .project-card.expanded,
+    .certificate-card,
+    .cards-contact .card {
+        grid-column: 1;
+        width: 100%;
+        max-width: 420px;
+        min-width: 0;
+        justify-self: center;
+        margin: 0;
+    }
+
+    .project-card.expanded {
+        max-width: 420px;
+    }
+
+    .project-title {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .project-extra-details {
+        overflow-wrap: anywhere;
+    }
+
+    .certificate-card {
+        gap: 16px;
+        padding: 22px 18px;
+    }
+
+    .certificate-icon {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
     }
 
     .project-detail-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .project-detail-image-wrap,
     .project-detail-image {
         min-height: 0;
-        max-height: 300px;
+        max-height: 280px;
     }
 
     .project-detail-content {
-        padding: 28px 22px;
+        padding: 26px 20px;
     }
 
-}
-
-@media (max-width:400px) {
-    body {
-        font-size: 10px;
+    .project-detail-page {
+        padding: 105px 20px 56px;
     }
 
-    .main {
-        padding-right: 18px;
-        padding-left: 18px;
+    .footer {
+        flex-direction: column;
+        justify-content: center;
+        gap: 14px;
+        padding: 22px 20px;
+        text-align: center;
+    }
+
+    .footer .social-icons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 }

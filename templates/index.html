@@ -117,18 +117,33 @@
         <!-- div contaniar -->
         <div class="content">
           {% for project in projects %}
-          <div class="project-card">
+          <article class="project-card">
             <div class="project-img">
               <img src="{{ url_for('static', filename='images/' ~ project.image) }}" alt="{{ project.title }} preview" />
             </div>
             <div class="project-info">
-              <p class="project-category">{{ project.catagory }}</p>
+              <p class="project-category">{{ project.category|default(project.catagory|default('Web Development', true), true) }}</p>
               <strong class="project-title">
                 <span>{{ project.title }}</span>
-                <a href="/projects/{{ project.id }}" class="more-dateils">More Details</a>
+                <button type="button" class="more-dateils toggle-details-btn" aria-expanded="false" aria-controls="project-details-{{ project.id }}">More Details</button>
               </strong>
+              {% set github_url = project.github_url|default(project['github url']|default('', true), true) %}
+              <div class="project-extra-details" id="project-details-{{ project.id }}">
+                {% if project.tech %}
+                <p class="project-tech"><strong>Tech stack:</strong> {{ project.tech|join(', ') if project.tech is iterable and project.tech is not string else project.tech }}</p>
+                {% endif %}
+                <p class="project-description">{{ project.description }}</p>
+                <div class="project-detail-actions">
+                  {% if github_url %}
+                  <a class="project-detail-button" href="{{ github_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repo</a>
+                  {% endif %}
+                  {% if project.demo_url %}
+                  <a class="project-detail-button" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Video Demo</a>
+                  {% endif %}
+                </div>
+              </div>
             </div>
-          </div>
+          </article>
           {% endfor %}
 
           <!-- End Card Projects -->

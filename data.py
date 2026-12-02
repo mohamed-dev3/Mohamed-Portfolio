@@ -2,27 +2,13 @@ PROJECTS = [
     
     {
         "id": 1,
-        "title": "Project 1",
-        "description": "Description for Project 1",
-        "catagory": "Web Development",
-        "tech": ["Python", "Django", "JavaScript"],
-        "image": "project1.png",
-        "summary": "This is a brief summary of Project 1, highlighting its main features and functionalities.",
-        "github url": "https://github.com/user/project1",
-        "status": "Completed"
-
-    },
-
-    {
-        "id": 2,
-        "title": "Project 2",
-        "description": "Description for Project 2",
-        "catagory": "Web Development",
-        "tech": ["Java", "Spring", "React"],
-        "image": "project2.png",
-        "summary": "This is a brief summary of Project 2, highlighting its main features and functionalities.",
-        "github url": "https://github.com/user/project2",
-        "status": "In Progress"
+        "title": "LUGX Game Store",
+        "category": "Full-Stack Web App",
+        "tech": "Python · Flask · SQLite · MongoDB · Docker",
+        "image": "lugx-game-store.png",
+        "description": "A complete digital video game store built from scratch with real-time search, user wallet & automated checkout (LUGX Pay), AI gaming assistant, and a protected Admin Dashboard.",
+        "github_url": "https://github.com/mohamed-dev3/lugx-game-store",
+        "status": "Completed",
     }
 
 ]
